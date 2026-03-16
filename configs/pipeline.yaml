@@ -1,0 +1,30 @@
+pipeline:
+  source_format: parquet
+  repartition_n: 200
+  validate: true
+  null_threshold: 0.05
+
+features:
+  add_interaction_features: true
+  add_window_features: false
+  impute_strategy: median
+
+model:
+  experiment_name: risk_prediction_v1
+  test_size: 0.2
+  n_folds: 5
+  xgb_weight: 0.55
+  lgb_weight: 0.45
+  xgb:
+    n_estimators: 500
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+  lgb:
+    n_estimators: 800
+    num_leaves: 63
+    learning_rate: 0.04
+
+monitoring:
+  psi_threshold: 0.2
+  ks_p_threshold: 0.05
